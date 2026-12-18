@@ -3,65 +3,88 @@
 namespace pbo\Marketplace;
 
 trait produk{
-    //property
+    
+    // property
     private string $kode;
     private string $nama;
     private int $harga;
     private int $stok;
 
-    //constant
-    public const pajak = 0.11;
-    public function __construct(){
-     
+    //constan
+    public const PAJAK = 0.11;
+
+    public function __construct() {
+        
     }
-    public function setkode($kode) {
+
+    //setter
+    public function setKode($kode) {
         $this -> kode = $kode;
         return $this;
 
     }
-    public function setnama($nama) {
+
+    public function setNama($nama) {
         $this -> nama = $nama;
         return $this;
-
+ 
     }
 
-    public function setharga($harga) {
+    public function setHarga($harga) {
+        
         if ($harga <= 0) {
             echo "harga tidak boleh 0";
             exit();
         }
+
         $this -> harga = $harga;
         return $this;
-    }
-
-    public function setstok($stok){
-
-    if ($stok <= 0) {
-        echo "stok tidak boleh 0";
-        exit();
-
-    }
     
+    }
+
+    public function setStok($stok) {
+
+         if ($stok <= 0) {
+            echo "stok tidak boleh 0";
+            exit();
+
+        }
+
         $this -> stok = $stok;
         return $this;
-    }
-    public function getkode() {
-        return $this -> kode;
+
     }
 
-    public function getnama() {
+    //getter
+    public function getKode() {
+        return $this -> kode;
+
+    }
+
+    public function getNama() {
         return $this -> nama;
+
     }
-    public function getharga() {
+
+    public function getHarga() {
         return $this -> harga;
+
     }
-    public function getstok() {
+
+    public function getStok() {
         return $this -> stok;
+
     }
-    public function pajak(){ 
-        return self::pajak * 100; //11%
+
+    public function pajak() {
+        return self::PAJAK * 100;
     }
-    public function total(){
-        return $this->harga + ($this->harga * self::pajak);
+
+    public function total() {
+        return $this -> harga + ($this -> harga * self::PAJAK);
     }
 }
+
+
+
+?>
