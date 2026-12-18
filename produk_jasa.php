@@ -2,12 +2,20 @@
 
 //panggil file propertyconstant
 require('./jasa.php');
+require_once('./VirtualAccount.php');
+require_once('./qris.php');
+use pbo\Marketplace\VirtualAccount;
+use pbo\Marketplace\qris;
+
 
 use pbo\Marketplace\jasa;
 //object
 $produk = new jasa ();
 
-$produk->setkode('p0001')->setnama('laptop')->setharga(10000000)->setstok(5);
+$produk -> setKode("PR001")
+        -> setNama("laptop")
+        -> setHarga(10000000)
+        -> setStok(5);
 
 //hasil
 echo "produk: ". $produk->getnama();
@@ -25,4 +33,7 @@ echo "<br/>";
 echo "<br/>";
 echo "total harga setelah pajak: Rp.". $produk->total();
 echo "<br/>";
-echo "metode pembayaran: ". $produk->payment('qris');
+echo "metode pembayaran: ". $produk->payment(new VirtualAccount());
+
+echo "<br/>";
+echo "metode pembayaran: ". $produk->payment(new qris());
